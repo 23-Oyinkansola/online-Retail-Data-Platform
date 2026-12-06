@@ -300,10 +300,5 @@ This project demonstrates practical experience with:
 - Applying data quality tests.
 - Documenting data lineage and warehouse architecture.
 
-## Author
-
-**Solomon**
-
-Backend Engineer | Data Engineering Learner
 
 
