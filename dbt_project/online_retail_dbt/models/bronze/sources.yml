@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Raw online retail data ingested from Supabase using Python.
+
+    schema: staging
+
+    tables:
+      - name: categories
+
+      - name: customers
+
+      - name: addresses
+
+      - name: products
+
+      - name: orders
+
+      - name: order_items
+
+      - name: payments

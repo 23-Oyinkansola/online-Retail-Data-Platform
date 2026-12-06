@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Customer dimension containing descriptive customer attributes.
+    columns:
+      - name: customer_key
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_categories
+    description: Product category dimension.
+    columns:
+      - name: category_key
+        data_tests:
+          - unique
+          - not_null
+      - name: category_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: Product dimension linked to product categories.
+    columns:
+      - name: product_key
+        data_tests:
+          - unique
+          - not_null
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+      - name: category_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_categories')
+                field: category_key
+
+  - name: dim_date
+    description: Calendar dimension for sales analysis.
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_sales
+    description: Sales fact table with one record per order item.
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('dim_customers')
+                field: customer_key
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('dim_products')
+                field: product_key
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('dim_date')
+                field: date_key
+
+  - name: fact_payments
+    description: Payment fact table with one record per payment.
+    columns:
+      - name: payment_id
+        data_tests:
+          - unique
+          - not_null
+      - name: payment_status
+        data_tests:
+          - not_null
