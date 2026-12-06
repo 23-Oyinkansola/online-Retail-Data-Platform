@@ -75,3 +75,16 @@ erDiagram
         varchar payment_method
         varchar payment_status
     }
+
+
+## Fact Table Grain
+
+### FACT_SALES
+One row represents one order item within a customer order. This allows sales analysis at product, customer, category and date levels.
+
+### FACT_PAYMENTS
+One row represents one payment transaction. This supports payment performance analysis by payment method, status and customer.
+
+## Surrogate Keys
+
+Surrogate keys are generated using deterministic MD5 hashes of source identifiers. This provides consistent warehouse keys for customer, product and category dimensions.
